@@ -1,0 +1,333 @@
+/*===================================================================*/
+/* 1. BASE STYLES & VARIABLES                  */
+/*===================================================================*/
+
+:root {
+    --primary-green: #4CAF50; /* A good, strong green */
+    --dark-green: #2e7d32; /* For hover effects/darker accents */
+    --light-green: #e8f5e9; /* Light background for some elements */
+    --text-color: #333;
+    --white: #fff;
+    --background-gray: #f4f4f4; /* Light gray background for separation */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    color: var(--text-color);
+    background-color: var(--background-gray);
+}
+
+/* Base styles for all sections (headings, paragraphs) */
+h2 {
+    font-size: 1.8em;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/*===================================================================*/
+/* 2. HEADER & NAVIGATION                      */
+/*===================================================================*/
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--primary-green);
+    color: var(--white);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.logo-img {
+    height: 30px;
+    margin-right: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: var(--dark-green);
+}
+
+/*===================================================================*/
+/* 3. MAIN HERO SECTION                        */
+/*===================================================================*/
+
+.hero-section {
+    /* **CRITICAL**: Update the background image URL to your file path */
+    background: url('farm.jpg') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-content-container {
+    background-color: rgba(255, 99, 71, 0);
+    padding: 40px 60px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.hero-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.7em;
+    margin-bottom: 30px;
+    color:#000000;
+    
+}
+
+.a {
+    background-color: var(--primary-green);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+.btn-explore:hover {
+    background-color: var(--dark-green);
+}
+
+/*===================================================================*/
+/* 4. POPULAR SUBSIDIES                        */
+/*===================================================================*/
+
+.popular-subsidies {
+    padding: 40px 5% 0; /* Adjusted padding-bottom to 0 for a cleaner look before the next section */
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.popular-subsidies h2 {
+    font-size: 2em;
+    color: var(--primary-green);
+    margin-bottom: 30px;
+}
+
+ .subsidies-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px; 
+}
+
+ .subsidy-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    max-width: 350px;
+    background-color: var(--primary-green);
+    color: var(--white);
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-weight: 500;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s; 
+}
+
+
+
+
+
+
+/* Styling for the single-card row */
+ .single-card-row {
+    margin-top: 10px;
+} 
+
+/* .large-card {
+    min-width: 400px;
+    max-width: 500px;
+} */
+
+.subsidy-link {
+    color: #f1f7f1;              /* Match your theme green color */
+    text-decoration: none;       /* Removes underline */
+    font-size: 1.1rem;           /* Matches normal text size */
+    font-weight: 500;
+    display: inline-flex; 
+     align-items: center;
+    gap: 8px;                    /* Space between icon and text */
+    cursor: pointer;
+    /* transition: color 0.3s ease; */
+}
+.machinary-link{
+    color: #f1f7f1;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight:500;
+    display:inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+.seeds-link{
+    color: #f1f1f1;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight:500;
+    display:inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+
+}
+.loan-link{
+    color: #f1f1f1;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight:500;
+    display:inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+
+}
+
+
+.subsidy-link:hover {
+    color: #2e7d32;              /* Slightly darker green on hover */
+}
+
+
+/*===================================================================*/
+/* 5. APPLY NOW & NEED HELP                      */
+/*===================================================================*/
+
+.apply-section,
+.help-section {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.apply-section {
+    background-color: var(--white);
+}
+
+.help-section {
+    background-color: var(--background-gray);
+}
+
+.btn-start-application {
+    background-color: #6DC26F; /* Lighter green */
+    color: var(--white);
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-start-application:hover {
+    background-color: var(--primary-green);
+}
+
+
+/*===================================================================*/
+/* 6. FOOTER                               */
+/*===================================================================*/
+
+footer {
+    background-color: var(--dark-green);
+    color: var(--white);
+    text-align: center;
+    padding: 20px 5%;
+    font-size: 0.9em;
+}
+
+.heart-icon {
+    color: #FF69B4; /* Pink heart */
+    margin: 0 5px;
+}
+
+/*===================================================================*/
+/* 7. RESPONSIVENESS                         */
+/*===================================================================*/
+
+@media (max-width: 900px) {
+    .subsidies-container {
+        flex-wrap: wrap;
+    }
+    .subsidy-card {
+        flex-grow: unset;
+        min-width: 300px;
+    }
+    .large-card {
+        min-width: 90%;
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav ul {
+        padding-top: 10px;
+    }
+    nav ul li {
+        margin: 0 10px;
+    }
+    .hero-content-container {
+        padding: 30px 20px;
+    }
+    .hero-content h1 {
+        font-size: 2em;
+    }
+}

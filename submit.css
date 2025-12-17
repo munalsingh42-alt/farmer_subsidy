@@ -1,0 +1,55 @@
+body {
+    /* Set a neutral background and center the content vertically and horizontally */
+    background-color: #f4f6f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.confirmation-box {
+    /* Styles for the main box containing the message */
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+}
+
+.icon-container {
+    /* Styles for the green checkmark icon */
+    font-size: 48px;
+    color: #4CAF50; /* A pleasant green color */
+    border: 3px solid #4CAF50;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    line-height: 75px; /* Centers the checkmark vertically */
+    margin: 0 auto 20px auto;
+    font-weight: bold;
+}
+
+h1 {
+    /* Styles for the main heading */
+    color: #333333;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+p {
+    /* Styles for the general text */
+    color: #555555;
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+strong {
+    /* Styles for the final emphasis text */
+    color: #007BFF; /* A professional blue for emphasis */
+    font-weight: 700;
+}

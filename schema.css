@@ -1,0 +1,100 @@
+/* Color Variables (use the same ones from style.css for consistency) */
+:root {
+    --primary-green: #4CAF50;
+    --dark-green: #2e7d32;
+    --light-green: #e8f5e9;
+    --text-color: #333;
+    --white: #fff;
+    --background-gray: #f4f4f4;
+}
+
+/* --- Main Schemes List Layout --- */
+.schemes-list-page {
+    padding: 40px 5%;
+    background-color: var(--background-gray);
+}
+
+.schemes-list-page h1 {
+    text-align: center;
+    color: var(--dark-green);
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.intro-text {
+    text-align: center;
+    color: #666;
+    font-size: 1.1em;
+    margin-bottom: 40px;
+}
+
+.schemes-container {
+    display: grid;
+    /* Grid layout for responsiveness: 3 columns on large screens, 
+       minimum width of 300px for smaller ones */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Scheme Card Styling --- */
+.scheme-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.scheme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.scheme-icon {
+    color: var(--primary-green);
+    font-size: 3em;
+    margin-bottom: 15px;
+    /* Use a circle background for the icon */
+    background-color: var(--light-green); 
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scheme-details h3 {
+    color: var(--text-color);
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+.scheme-details p {
+    color: #555;
+    font-size: 1em;
+    margin-bottom: 20px;
+    /* Ensure all descriptions have a consistent height */
+    min-height: 80px; 
+}
+
+.btn-details {
+    display: inline-block;
+    background-color: var(--primary-green);
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-details:hover {
+    background-color: var(--dark-green);
+}

@@ -1,0 +1,144 @@
+/* Color Variables (ensuring consistency) */
+:root {
+    --primary-green: #4CAF50;
+    --dark-green: #2e7d32;
+    --white: #fff;
+    --background-gray: #f4f4f4;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Contact Page Layout --- */
+.contact-page {
+    padding: 40px 5%;
+    background-color: var(--background-gray);
+}
+
+.contact-container {
+    display: grid;
+    /* Grid for two main columns: Form and Info */
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-form-section,
+.info-details-section {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.contact-form-section h2,
+.info-details-section h2 {
+    color: var(--dark-green);
+    margin-bottom: 10px;
+    font-size: 1.8em;
+}
+
+.contact-form-section p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* --- Form Styling (reusing base styles from apply-style) --- */
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box;
+    margin-bottom: 5px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary-green);
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.btn-send-message {
+    background-color: var(--primary-green);
+    color: var(--white);
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+    width: 100%; /* Full width button */
+}
+
+.btn-send-message:hover {
+    background-color: var(--dark-green);
+}
+
+/* --- Info/Support Card Styling --- */
+
+.info-details-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    border: 1px solid var(--light-green);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    background-color: var(--background-gray);
+}
+
+.info-card i {
+    font-size: 2.5em;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+.info-card h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.detail-number {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--primary-green);
+    margin-bottom: 0;
+}
+
+.detail-time {
+    font-size: 0.9em;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* --- Responsiveness --- */
+
+@media (max-width: 992px) {
+    .contact-container {
+        /* Stack the form and info sections vertically on tablets/smaller screens */
+        grid-template-columns: 1fr; 
+    }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Portal - Farmer Subsidy</title>
+    <link rel="stylesheet" href="home.css"> 
+    <link rel="stylesheet" href="apply.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Logo" class="logo-img">
+            Farmer Subsidy Portal
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a><button type="button" onclick="location.href='schema.html'">schemes</button></a></li>
+                <li><a href="#" class="active">Apply</a></li>
+                <li><a><button type="button" onclick="location.href='contact.html'">Contact</button></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="application-page">
+        <div class="application-card">
+            <h1>New Subsidy Application</h1>
+            <p class="step-guide">Complete the 3-step process to submit your application.</p>
+
+            <!-- Updated form tag to submit to PHP -->
+            <form action="loan_submit.php" method="post" enctype="multipart/form-data">
+                
+                <fieldset>
+                    <legend><i class="fas fa-user-check"></i> Step 1: Personal & Land Details</legend>
+                    
+                    <label for="farmer-name">Full Name:</label>
+                    <input type="text" id="farmer-name" name="farmer-name" required>
+
+                    <label for="aadhaar">Aadhaar Number (UIDAI):</label>
+                    <input type="text" id="aadhaar" name="aadhaar" pattern="\d{12}" title="Aadhaar must be 12 digits" required>
+
+                    <label for="land-area">Total Land Area (in Acres/Hectares):</label>
+                    <input type="number" id="land-area" name="land-area" step="0.01" required>
+
+                    <label for="crop-type">Primary Crop Grown:</label>
+                    <select id="crop-type" name="crop-type" required>
+                        <option value="" disabled selected>Select Primary Crop</option>
+                        <option value="rice">Rice/Paddy</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="cotton">Cotton</option>
+                        <option value="sugarcane">Sugarcane</option>
+                        <option value="pulses">Pulses</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend><i class="fas fa-tasks"></i> Step 2: Scheme & Bank Details</legend>
+
+                    <label for="scheme-select">Select Scheme to Apply For:</label>
+                    <select id="scheme-select" name="scheme-select" required>
+                        <option value="" disabled selected>Choose a scheme</option>
+                        <option value="pmkisan">PM-KISAN</option>
+                        <option value="pmfby">PM Fasal Bima Yojana</option>
+                        <option value="kcc">Kisan Credit Card (KCC)</option>
+                        <option value="pmsksy">PM Krishi Sinchai Yojana</option>
+                    </select>
+
+                    <label for="bank-ac">Bank Account Number (for DBT):</label>
+                    <input type="text" id="bank-ac" name="bank-ac" required>
+                    
+                    <label for="ifsc">IFSC Code:</label>
+                    <input type="text" id="ifsc" name="ifsc" required>
+                </fieldset>
+
+                <fieldset class="upload-fieldset">
+                    <legend><i class="fas fa-upload"></i> Step 3: Document Upload (PDF/JPG)</legend>
+                    
+                    <div class="file-upload-group">
+                        <label for="aadhaar-copy">Aadhaar Card Copy:</label>
+                        <input type="file" id="aadhaar-copy" name="aadhaar-copy" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <div class="file-upload-group">
+                        <label for="land-record">Land Record (e.g., Khasra/Khatauni):</label>
+                        <input type="file" id="land-record" name="land-record" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <div class="file-upload-group">
+                        <label for="bank-passbook">Bank Passbook (First Page):</label>
+                        <input type="file" id="bank-passbook" name="bank-passbook" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <p class="note">Max file size: 2MB per document. Use PDF or JPG format only.</p>
+                </fieldset>
+
+                <div class="submit-actions">
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I confirm all details are correct and agree to the <a href="#">Terms & Conditions</a>.</label>
+                    </div>
+                    <!-- Updated submit button for PHP -->
+                    <button type="submit" name="submit" class="btn-submit-app" onclick="location.href='apply.html'">Submit Application</button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            © 2025 Farmer Subsidy Portal. Made with <span class="heart-icon">❤️</span> by Gorkhali Group for rural empowerment.
+        </p>
+    </footer>
+
+</body>
+</html>

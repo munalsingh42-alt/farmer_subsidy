@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>అప్లికేషన్ పోర్టల్ - రైతు సబ్సిడీ</title>
+    <link rel="stylesheet" href="home.css"> 
+    <link rel="stylesheet" href="apply.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Logo" class="logo-img">
+            రైతు సబ్సిడీ పోర్టల్
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home_telugu.html">హోమ్</a></li>
+                <li><a><button type="button" onclick="location.href='schema_telugu.html'">యోజనాలు</button></a></li>
+                <li><a href="#" class="active">అప్లై చేయండి</a></li>
+                <li><a><button type="button" onclick="location.href='contact_telugu.html'">సంప్రదించండి</button></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="application-page">
+        <div class="application-card">
+            <h1>కొత్త సబ్సిడీ అప్లికేషన్</h1>
+            <p class="step-guide">మీ అప్లికేషన్ సబ్మిట్ చేయడానికి 3-స్టెప్ ప్రాసెస్ పూర్తి చేయండి.</p>
+
+            <!-- Updated form tag to submit to PHP -->
+            <form action="loan_submit.php" method="post" enctype="multipart/form-data">
+                
+                <fieldset>
+                    <legend><i class="fas fa-user-check"></i> దశ 1: వ్యక్తిగత & భూవ్యవస్థ వివరాలు</legend>
+                    
+                    <label for="farmer-name">పూర్తి పేరు:</label>
+                    <input type="text" id="farmer-name" name="farmer-name" required>
+
+                    <label for="aadhaar">ఆధార్ నంబర్ (UIDAI):</label>
+                    <input type="text" id="aadhaar" name="aadhaar" pattern="\d{12}" title="ఆధార్ 12 అంకెలుగా ఉండాలి" required>
+
+                    <label for="land-area">మొత్తం భూస్పర్శ (ఎకరం/హెక్టరు):</label>
+                    <input type="number" id="land-area" name="land-area" step="0.01" required>
+
+                    <label for="crop-type">ప్రధాన పంట:</label>
+                    <select id="crop-type" name="crop-type" required>
+                        <option value="" disabled selected>ప్రధాన పంట ఎంచుకోండి</option>
+                        <option value="rice">వరి/బియ్యం</option>
+                        <option value="wheat">గోధుమ</option>
+                        <option value="cotton">పత్తి</option>
+                        <option value="sugarcane">ఈతకోరు</option>
+                        <option value="pulses">పప్పులు</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend><i class="fas fa-tasks"></i> దశ 2: యోజన & బ్యాంక్ వివరాలు</legend>
+
+                    <label for="scheme-select">అప్లై చేయదలచిన యోజన ఎంచుకోండి:</label>
+                    <select id="scheme-select" name="scheme-select" required>
+                        <option value="" disabled selected>యోజన ఎంచుకోండి</option>
+                        <option value="pmkisan">PM-KISAN</option>
+                        <option value="pmfby">PM ఫసల్ బీమా యోజన</option>
+                        <option value="kcc">కిసాన్ క్రెడిట్ కార్డ్ (KCC)</option>
+                        <option value="pmsksy">PM కృష్ణి సించాయ్ యోజన</option>
+                    </select>
+
+                    <label for="bank-ac">బ్యాంక్ ఖాతా నంబర్ (DBT కోసం):</label>
+                    <input type="text" id="bank-ac" name="bank-ac" required>
+                    
+                    <label for="ifsc">IFSC కోడ్:</label>
+                    <input type="text" id="ifsc" name="ifsc" required>
+                </fieldset>
+
+                <fieldset class="upload-fieldset">
+                    <legend><i class="fas fa-upload"></i> దశ 3: డాక్యుమెంట్ అప్‌లోడ్ (PDF/JPG)</legend>
+                    
+                    <div class="file-upload-group">
+                        <label for="aadhaar-copy">ఆధార్ కార్డ్ కాపీ:</label>
+                        <input type="file" id="aadhaar-copy" name="aadhaar-copy" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <div class="file-upload-group">
+                        <label for="land-record">భూమి రికార్డు (ఉదా: ఖసరా/ఖతౌని):</label>
+                        <input type="file" id="land-record" name="land-record" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <div class="file-upload-group">
+                        <label for="bank-passbook">బ్యాంక్ పాస్‌బుక్ (మొదటి పేజీ):</label>
+                        <input type="file" id="bank-passbook" name="bank-passbook" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <p class="note">ప్రతి డాక్యుమెంట్ గరిష్ట పరిమాణం: 2MB. PDF లేదా JPG ఫార్మాట్ మాత్రమే వాడండి.</p>
+                </fieldset>
+
+                <div class="submit-actions">
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">అన్ని వివరాలు సరిగా ఉన్నాయని నిర్ధారించాను మరియు <a href="#">నిబంధనలు & షరతులు</a> కు అంగీకరిస్తున్నాను.</label>
+                    </div>
+                    <!-- Updated submit button for PHP -->
+                    <button type="submit" name="submit" class="btn-submit-app">అప్లికేషన్ సబ్మిట్ చేయండి</button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            © 2025 రైతు సబ్సిడీ పోర్టల్. Gorkhali Group ద్వారా గ్రామీణ శక్తివంతీకరణ కోసం ❤️ తో తయారు చేయబడింది.
+        </p>
+    </footer>
+
+</body>
+</html>

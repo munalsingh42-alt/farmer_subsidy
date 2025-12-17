@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आवेदन पोर्टल - किसान सब्सिडी</title>
+    <link rel="stylesheet" href="home.css"> 
+    <link rel="stylesheet" href="apply.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="लोगो" class="logo-img">
+            किसान सब्सिडी पोर्टल
+        </div>
+        <nav>
+            <ul>
+                <li><a href="hindi.html">मुखपृष्ठ</a></li>
+                <li><a><button type="button" onclick="location.href='schema_hindi.html'">योजनाएँ</button></a></li>
+                <li><a href="#" class="active">आवेदन करें</a></li>
+                <li><a><button type="button" onclick="location.href='contact.html'">संपर्क करें</button></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="application-page">
+        <div class="application-card">
+            <h1>नई सब्सिडी आवेदन</h1>
+            <p class="step-guide">अपना आवेदन जमा करने के लिए 3-स्टेप प्रक्रिया पूरी करें।</p>
+
+            <form action="loan_submit.php" method="post" enctype="multipart/form-data">
+                
+                <fieldset>
+                    <legend><i class="fas fa-user-check"></i> चरण 1: व्यक्तिगत एवं भूमि विवरण</legend>
+                    
+                    <label for="farmer-name">पूरा नाम:</label>
+                    <input type="text" id="farmer-name" name="farmer-name" required>
+
+                    <label for="aadhaar">आधार नंबर (UIDAI):</label>
+                    <input type="text" id="aadhaar" name="aadhaar" pattern="\d{12}" title="आधार नंबर 12 अंकों का होना चाहिए" required>
+
+                    <label for="land-area">कुल भूमि क्षेत्र (एकड़/हेक्टेयर में):</label>
+                    <input type="number" id="land-area" name="land-area" step="0.01" required>
+
+                    <label for="crop-type">मुख्य फसल:</label>
+                    <select id="crop-type" name="crop-type" required>
+                        <option value="" disabled selected>मुख्य फसल चुनें</option>
+                        <option value="rice">धान</option>
+                        <option value="wheat">गेहूँ</option>
+                        <option value="cotton">कपास</option>
+                        <option value="sugarcane">गन्ना</option>
+                        <option value="pulses">दलहन</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend><i class="fas fa-tasks"></i> चरण 2: योजना एवं बैंक विवरण</legend>
+
+                    <label for="scheme-select">जिस योजना के लिए आवेदन करना है उसे चुनें:</label>
+                    <select id="scheme-select" name="scheme-select" required>
+                        <option value="" disabled selected>योजना चुनें</option>
+                        <option value="pmkisan">प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)</option>
+                        <option value="pmfby">प्रधानमंत्री फसल बीमा योजना (PMFBY)</option>
+                        <option value="kcc">किसान क्रेडिट कार्ड (KCC)</option>
+                        <option value="pmsksy">प्रधानमंत्री कृषि सिंचाई योजना (PMKSY)</option>
+                    </select>
+
+                    <label for="bank-ac">बैंक खाता संख्या (DBT हेतु):</label>
+                    <input type="text" id="bank-ac" name="bank-ac" required>
+                    
+                    <label for="ifsc">IFSC कोड:</label>
+                    <input type="text" id="ifsc" name="ifsc" required>
+                </fieldset>
+
+                <fieldset class="upload-fieldset">
+                    <legend><i class="fas fa-upload"></i> चरण 3: दस्तावेज़ अपलोड करें (PDF/JPG)</legend>
+                    
+                    <div class="file-upload-group">
+                        <label for="aadhaar-copy">आधार कार्ड की प्रति:</label>
+                        <input type="file" id="aadhaar-copy" name="aadhaar-copy" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <div class="file-upload-group">
+                        <label for="land-record">भूमि अभिलेख (खसरा/खतौनी आदि):</label>
+                        <input type="file" id="land-record" name="land-record" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <div class="file-upload-group">
+                        <label for="bank-passbook">बैंक पासबुक (पहला पृष्ठ):</label>
+                        <input type="file" id="bank-passbook" name="bank-passbook" accept=".pdf,.jpg,.jpeg" required>
+                    </div>
+
+                    <p class="note">अधिकतम फ़ाइल आकार: प्रति दस्तावेज़ 2MB। केवल PDF या JPG प्रारूप में अपलोड करें।</p>
+                </fieldset>
+
+                <div class="submit-actions">
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">मैं पुष्टि करता हूँ कि सभी विवरण सही हैं और मैं <a href="#">नियम एवं शर्तों</a> से सहमत हूँ।</label>
+                    </div>
+
+                    <button type="submit" name="submit" class="btn-submit-app" onclick="location.href='apply.html'">आवेदन जमा करें</button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            © 2025 किसान सब्सिडी पोर्टल। <span class="heart-icon">❤️</span> के साथ बनाया गया – ग्रामीण सशक्तिकरण हेतु गौरखाली समूह द्वारा।
+        </p>
+    </footer>
+
+</body>
+</html>
